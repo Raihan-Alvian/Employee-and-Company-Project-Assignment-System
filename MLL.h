@@ -1,0 +1,83 @@
+#ifndef MLL_H_INCLUDED
+#define MLL_H_INCLUDED
+
+#include <iostream>
+using namespace std;
+
+struct Karyawan {
+    string id;
+    string nama;
+    string divisi;
+};
+
+struct Proyek {
+    string id;
+    string nama;
+    string deadline;
+};
+
+typedef struct elmKaryawan *adrKaryawan;
+typedef struct elmProyek *adrProyek;
+typedef struct elmRelasi *adrRelasi;
+
+struct elmProyek {
+    Proyek info;
+    adrProyek next;
+};
+
+struct ListProyek {
+    adrProyek first;
+};
+
+struct elmRelasi {
+    adrProyek proyek;
+    adrRelasi next;
+};
+
+struct ListRelasi {
+    adrRelasi first;
+};
+
+struct elmKaryawan {
+    Karyawan info;
+    ListRelasi relasi;
+    adrKaryawan next;
+    adrKaryawan prev;
+};
+
+struct ListKaryawan {
+    adrKaryawan first;
+    adrKaryawan last;
+};
+
+void createListKaryawan(ListKaryawan &L1);
+void createListProyek(ListProyek &L2);
+adrKaryawan allocateKaryawan(Karyawan x);
+adrProyek allocateProyek(Proyek x);
+adrRelasi allocateRelasi(adrProyek Q);
+
+void insertFirstKaryawan(ListKaryawan &L1, adrKaryawan P);
+adrKaryawan searchKaryawan(ListKaryawan L1, string idKaryawan);
+void deleteKaryawan(ListKaryawan &L1, string idKaryawan);
+void showAllKaryawan(ListKaryawan L1);
+
+void insertLastProyek(ListProyek &L2, adrProyek Q);
+adrProyek searchProyek(ListProyek L2, string idProyek);
+void deleteProyek(ListKaryawan &L1, ListProyek &L2, string idProyek);
+void showAllProyek(ListProyek L2);
+
+adrRelasi searchRelasi(ListRelasi LR, adrProyek Q);
+void addProyekToKaryawan(ListKaryawan &L1, ListProyek L2, string idKaryawan, string idProyek);
+void deleteProyekFromKaryawan(ListKaryawan &L1, string idKaryawan, string idProyek);
+bool deleteRelasiByProyek(ListRelasi &LR, string idProyek);
+void emptyListRelasi(ListRelasi &LR);
+
+void showAllData(ListKaryawan L1);
+void showProyekOfKaryawan(ListKaryawan L1, string idKaryawan);
+void showKaryawanOfProyek(ListKaryawan L1, ListProyek L2, string idProyek);
+int countProyekOfKaryawan(adrKaryawan P);
+
+void updateKaryawan(ListKaryawan &L1, string idKaryawan);
+void updateProyek()
+
+#endif // MLL_H_INCLUDED
