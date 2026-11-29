@@ -32,15 +32,15 @@ adrRelasi allocateRelasi(adrProyek x) {
     return R;
 }
 
-adrKaryawan isEmptyKaryawan(ListKaryawan L1) {
+bool isEmptyKaryawan(ListKaryawan L1) {
     return L1.first == nullptr;
 }
 
-adrProyek isEmptyProyek(ListProyek L2) {
+bool isEmptyProyek(ListProyek L2) {
     return L2.first == nullptr;
 }
 
-adrRelasi isEmptyRelasi(ListRelasi R) {
+bool isEmptyRelasi(ListRelasi R) {
     return R.first == nullptr;
 }
 
@@ -57,12 +57,14 @@ void insertFirstKaryawan(ListKaryawan &L1, adrKaryawan P) {
 
 adrKaryawan searchKaryawan(ListKaryawan L1, string idKaryawan) {
     adrKaryawan hasil = nullptr;
-    adrKaryawan P = L1.first;
-    while (P != nullptr && hasil == nullptr) {
-        if (P->info.id == idKaryawan) {
-            hasil = P;
-        } else {
-            P = P->next;
+    if (!isEmptyKaryawan(L1)) {
+        adrKaryawan P = L1.first;
+        while (P != nullptr && hasil == nullptr) {
+            if (P->info.id == idKaryawan) {
+                hasil = P;
+            } else {
+                P = P->next;
+            }
         }
     }
     return hasil;
@@ -341,17 +343,23 @@ int countProyekOfKaryawan(adrKaryawan P) {
     return total;
 }
 
-void updateKaryawan(ListKaryawan &L1, string idKaryawan){
+void updateKaryawan(ListKaryawan &L1, string idKaryawan) {
     adrKaryawan p = nullptr;
-    if (isEmptyKaryawan(L1)){
+    if (!isEmptyKaryawan(L1)){
         p = searchKaryawan(L1, idKaryawan);
-        cout << "update nama: "
-        cin >> p->info.nama;
-
-        cin >> p->info.divisi;
+        if (p != nullptr) {
+            cout << "update nama: ";
+            cin >> p->info.nama;
+            cout << "update divisi: ";
+            cin >> p->info.divisi;
+        }else {
+            cout << "tidak ditemukan\n";
+        }
+    }else{
+        cout << "kosong\n";
     }
 }
 
-void updateProyek(){
-
+void updateProyek(ListProyek &L2, string idProyek) {
+    adrProyek p = nullptr;
 }

@@ -1,3 +1,5 @@
+/*      CILOX CORPORATION       */
+
 #include "MLL.h"
 
 int main() {
@@ -8,21 +10,21 @@ int main() {
     string idK, idP;
 
     /*
-    Karyawan k1 = {"EMP01", "Asep kopling", "CEO"};
-    Karyawan k2 = {"EMP02", "Budi berbudi", "CFO"};
-    Karyawan k3 = {"EMP03", "Fahri cilok", "CTO"};
-    Karyawan k4 = {"EMP04", "Julian King", "COO"};
+    Karyawan k1 = {"EMP01", "Asep Tapioca", "CEO"};
+    Karyawan k2 = {"EMP02", "Budi Berbudi", "CFO"};
+    Karyawan k3 = {"EMP03", "Rusdi Racik", "CTO"};
+    Karyawan k4 = {"EMP04", "Siti Seledri", "COO"};
 
     insertFirstKaryawan(L1, allocateKaryawan(k1));
     insertFirstKaryawan(L1, allocateKaryawan(k2));
     insertFirstKaryawan(L1, allocateKaryawan(k3));
     insertFirstKaryawan(L1, allocateKaryawan(k4));
 
-    Proyek p1 = {"PRJ01", "Sistem_ERP", "2026-12-20"};
-    Proyek p2 = {"PRJ02", "Aplikasi_Mobile", "2027-01-15"};
-    Proyek p3 = {"PRJ03", "Portal_HRD", "2027-02-10"};
-    Proyek p4 = {"PRJ04", "Dashboard_Analitik", "2027-03-01"};
-    Proyek p5 = {"PRJ05", "Integrasi_API", "2027-04-05"};
+    Proyek p1 = {"PRJ01", "Ekspor_Bumbu_Kacang", "2026-12-20"};
+    Proyek p2 = {"PRJ02", "Riset_Aci_Anti_Alot", "2027-01-15"};
+    Proyek p3 = {"PRJ03", "IPO_Bursa_CILOX-CORPORATION", "2027-02-10"};
+    Proyek p4 = {"PRJ04", "KTT_Bumbu_Kacang_G20", "2027-03-01"};
+    Proyek p5 = {"PRJ05", "Sistem_Kasbon", "2027-04-05"};
 
     insertLastProyek(L2, allocateProyek(p1));
     insertLastProyek(L2, allocateProyek(p2));
@@ -47,7 +49,7 @@ int main() {
         cout << " 1. Tambah Karyawan\n";
         cout << " 2. Tambah Proyek\n";
         cout << " 3. Tugaskan Karyawan ke Proyek\n";
-        cout << " 4. Hapus relasi\n";
+        cout << " 4. Hapus Relasi (Proyek dari Karyawan)\n";
         cout << " 5. Hapus Karyawan\n";
         cout << " 6. Hapus Proyek\n";
         cout << " 7. Tampilkan Semua Penugasan\n";
@@ -55,6 +57,8 @@ int main() {
         cout << " 9. Tampilkan Daftar Proyek\n";
         cout << "10. Cari Proyek dari 1 Karyawan\n";
         cout << "11. Cari Karyawan dari 1 Proyek\n";
+        cout << "12. Update Karyawan\n";
+        cout << "13. Update Proyek\n";
         cout << " 0. Keluar\n";
         cout << "=========================================\n";
         cout << "Pilih menu: ";
