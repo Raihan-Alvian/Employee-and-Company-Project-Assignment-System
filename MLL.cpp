@@ -40,12 +40,12 @@ bool isEmptyProyek(ListProyek L2) {
     return L2.first == nullptr;
 }
 
-bool isEmptyRelasi(ListRelasi R) {
-    return R.first == nullptr;
+bool isEmptyRelasi(ListRelasi LR) {
+    return LR.first == nullptr;
 }
 
 void insertFirstKaryawan(ListKaryawan &L1, adrKaryawan P) {
-    if (L1.first == nullptr) {
+    if (isEmptyKaryawan(L1)) {
         L1.first = P;
         L1.last = P;
     } else {
@@ -100,7 +100,7 @@ void deleteKaryawan(ListKaryawan &L1, string idKaryawan) {
 }
 
 void showAllKaryawan(ListKaryawan L1) {
-    if (L1.first == nullptr) {
+    if (isEmptyKaryawan(L1)) {
         cout << "Data karyawan kosong.\n";
     } else {
         cout << "\n=== DAFTAR KARYAWAN ===\n";
@@ -116,25 +116,27 @@ void showAllKaryawan(ListKaryawan L1) {
 }
 
 void insertLastProyek(ListProyek &L2, adrProyek Q) {
-    if (L2.first == nullptr) {
+    if (isEmptyProyek(L2)) {
         L2.first = Q;
     } else {
-        adrProyek curr = L2.first;
-        while (curr->next != nullptr) {
-            curr = curr->next;
+        adrProyek prec = L2.first;
+        while (prec->next != nullptr) {
+            prec = prec->next;
         }
-        curr->next = Q;
+        prec->next = Q;
     }
 }
 
 adrProyek searchProyek(ListProyek L2, string idProyek) {
     adrProyek hasil = nullptr;
-    adrProyek Q = L2.first;
-    while (Q != nullptr && hasil == nullptr) {
-        if (Q->info.id == idProyek) {
-            hasil = Q;
-        } else {
-            Q = Q->next;
+    if (!isEmptyProyek(L2)) {
+        adrProyek Q = L2.first;
+        while (Q != nullptr && hasil == nullptr) {
+            if (Q->info.id == idProyek) {
+                hasil = Q;
+            } else {
+                Q = Q->next;
+            }
         }
     }
     return hasil;
@@ -171,7 +173,7 @@ void deleteProyek(ListKaryawan &L1, ListProyek &L2, string idProyek) {
 }
 
 void showAllProyek(ListProyek L2) {
-    if (L2.first == nullptr) {
+    if (isEmptyProyek(L2)) {
         cout << "Data proyek kosong.\n";
     } else {
         cout << "\n=== DAFTAR PROYEK ===\n";
@@ -187,12 +189,14 @@ void showAllProyek(ListProyek L2) {
 
 adrRelasi searchRelasi(ListRelasi LR, adrProyek Q) {
     adrRelasi hasil = nullptr;
-    adrRelasi R = LR.first;
-    while (R != nullptr && hasil == nullptr) {
-        if (R->proyek == Q) {
-            hasil = R;
-        } else {
-            R = R->next;
+    if (!isEmptyRelasi(LR)) {
+        adrRelasi R = LR.first;
+        while (R != nullptr && hasil == nullptr) {
+            if (R->proyek == Q) {
+                hasil = R;
+            } else {
+                R = R->next;
+            }
         }
     }
     return hasil;
@@ -208,14 +212,14 @@ void addProyekToKaryawan(ListKaryawan &L1, ListProyek L2, string idKaryawan, str
         cout << "Relasi sudah ada.\n";
     } else {
         adrRelasi R = allocateRelasi(Q);
-        if (P->relasi.first == nullptr) {
+        if (isEmptyRelasi(P->relasi)) {
             P->relasi.first = R;
         } else {
-            adrRelasi curr = P->relasi.first;
-            while (curr->next != nullptr) {
-                curr = curr->next;
+            adrRelasi prec = P->relasi.first;
+            while (prec->next != nullptr) {
+                prec = prec->next;
             }
-            curr->next = R;
+            prec->next = R;
         }
         cout << "Berhasil menugaskan " << P->info.nama << " ke proyek "
              << Q->info.nama << ".\n";
@@ -257,7 +261,7 @@ void deleteProyekFromKaryawan(ListKaryawan &L1, string idKaryawan, string idProy
 }
 
 void emptyListRelasi(ListRelasi &LR) {
-    while (LR.first != nullptr) {
+    while (!isEmptyRelasi(LR)) {
         adrRelasi R = LR.first;
         LR.first = R->next;
         R->next = nullptr;
@@ -265,8 +269,9 @@ void emptyListRelasi(ListRelasi &LR) {
     }
 }
 
+
 void showAllData(ListKaryawan L1) {
-    if (L1.first == nullptr) {
+    if (isEmptyKaryawan(L1)) {
         cout << "Data penugasan kosong.\n";
     } else {
         cout << "\n=== DATA PENUGASAN KARYAWAN <-> PROYEK ===\n";
@@ -276,7 +281,7 @@ void showAllData(ListKaryawan L1) {
                  << " (" << P->info.divisi << ")\n";
 
             adrRelasi R = P->relasi.first;
-            if (R == nullptr) {
+            if (isEmptyRelasi(P->relasi)) {
                 cout << "   -> Belum ada proyek\n";
             } else {
                 while (R != nullptr) {
@@ -302,8 +307,7 @@ void showProyekOfKaryawan(ListKaryawan L1, string idKaryawan) {
             cout << "- Tidak ada proyek.\n";
         } else {
             while (R != nullptr) {
-                cout << "- [" << R->proyek->info.id << "] "
-                     << R->proyek->info.nama << "\n";
+                cout << "- [" << R->proyek->info.id << "] " << R->proyek->info.nama << "\n";
                 R = R->next;
             }
         }
@@ -326,7 +330,6 @@ void showKaryawanOfProyek(ListKaryawan L1, ListProyek L2, string idProyek) {
             }
             P = P->next;
         }
-
         if (!ada) {
             cout << "- Belum ada karyawan.\n";
         }
@@ -344,22 +347,71 @@ int countProyekOfKaryawan(adrKaryawan P) {
 }
 
 void updateKaryawan(ListKaryawan &L1, string idKaryawan) {
-    adrKaryawan p = nullptr;
-    if (!isEmptyKaryawan(L1)){
-        p = searchKaryawan(L1, idKaryawan);
-        if (p != nullptr) {
-            cout << "update nama: ";
-            cin >> p->info.nama;
-            cout << "update divisi: ";
-            cin >> p->info.divisi;
-        }else {
-            cout << "tidak ditemukan\n";
+    if (isEmptyKaryawan(L1)) {
+        cout << "Data karyawan kosong.\n";
+    } else {
+        adrKaryawan P = searchKaryawan(L1, idKaryawan);
+        string nama, divisi;
+        int batal = 0;
+        if (P == nullptr) {
+            cout << "Karyawan tidak ditemukan.\n";
+        } else {
+            cout << "Nama baru ('X' untuk batalkan)     : ";
+            cin >> nama;
+            if (nama == "X" || nama == "x") {
+                cout << "Update nama dibatalkan\n";
+                batal++;
+            } else {
+                P->info.nama = nama;
+            }
+            cout << "Divisi baru ('X' untuk batalkan)   : ";
+            cin >> divisi;
+            if (divisi == "X" || divisi == "x") {
+                cout << "Update divisi dibatalkan\n";
+                batal++;
+            } else {
+                P->info.divisi = divisi;
+            }
+            if (batal == 2) {
+                cout << "\nData Karyawan BATAL diperbarui.\n";
+            } else {
+                cout << "\nData Karyawan BERHASIL diperbarui.\n";
+            }
         }
-    }else{
-        cout << "kosong\n";
     }
 }
 
 void updateProyek(ListProyek &L2, string idProyek) {
-    adrProyek p = nullptr;
+    if (isEmptyProyek(L2)) {
+        cout << "Data proyek kosong.\n";
+    } else {
+        adrProyek Q = searchProyek(L2, idProyek);
+        string nama, deadline;
+        int batal = 0;
+        if (Q == nullptr) {
+            cout << "Proyek tidak ditemukan.\n";
+        } else {
+            cout << "Nama baru ('X' untuk batalkan)     : ";
+            cin >> nama;
+            if (nama == "X" || nama == "x") {
+                cout << "Update nama dibatalkan\n";
+                batal++;
+            } else {
+                Q->info.nama = nama;
+            }
+            cout << "Deadline baru (YYYY-MM-DD)         : ";
+            cin >> deadline;
+            if (deadline == "X" || deadline == "x") {
+                cout << "Update deadline dibatalkan\n";
+                batal++;
+            } else {
+                Q->info.deadline;
+            }
+            if (batal == 2) {
+                cout << "\nData Proyek BATAL diperbarui.\n";
+            } else {
+                cout << "\nData Proyek BERHASIL diperbarui.\n";
+            }
+        }
+    }
 }

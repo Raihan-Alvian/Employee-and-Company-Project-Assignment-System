@@ -9,7 +9,7 @@ int main() {
     createListProyek(L2);
     string idK, idP;
 
-    /*
+
     Karyawan k1 = {"EMP01", "Asep Tapioca", "CEO"};
     Karyawan k2 = {"EMP02", "Budi Berbudi", "CFO"};
     Karyawan k3 = {"EMP03", "Rusdi Racik", "CTO"};
@@ -38,7 +38,7 @@ int main() {
     addProyekToKaryawan(L1, L2, "EMP02", "PRJ02");
     addProyekToKaryawan(L1, L2, "EMP04", "PRJ04");
     addProyekToKaryawan(L1, L2, "EMP04", "PRJ05");
-    */
+
 
     int pilihan = -1;
     while (pilihan != 0) {
@@ -106,6 +106,7 @@ int main() {
             deleteProyekFromKaryawan(L1, idK, idP);
         } else if (pilihan == 5) {
             cout << "ID Karyawan : ";
+            cin >> idK;
             deleteKaryawan(L1, idK);
         } else if (pilihan == 6) {
             cout << "ID Proyek : ";
@@ -125,8 +126,16 @@ int main() {
             cout << "ID Proyek : ";
             cin >> idP;
             showKaryawanOfProyek(L1, L2, idP);
+        } else if (pilihan == 12) {
+            cout << "ID Karyawan : ";
+            cin >> idK;
+            updateKaryawan(L1, idK);
+        } else if (pilihan == 13) {
+            cout << "ID Proyek : ";
+            cin >> idP;
+            updateProyek(L2, idP);
         } else if (pilihan == 0) {
-            cout << "\nProgram selesai.\n";
+            cout << "\nProgram selesai.\n   Terimakasih     :) \n";
         } else {
             cout << "Pilihan tidak valid.\n";
         }

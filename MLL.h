@@ -82,6 +82,6 @@ void updateProyek(ListProyek &L2, string idProyek);
 
 bool isEmptyKaryawan(ListKaryawan L1);
 bool isEmptyProyek(ListProyek L2);
-bool isEmptyRelasi(ListRelasi R);
+bool isEmptyRelasi(ListRelasi LR);
 
 #endif // MLL_H_INCLUDED
