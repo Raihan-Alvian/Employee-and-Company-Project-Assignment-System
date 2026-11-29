@@ -94,7 +94,6 @@ void deleteKaryawan(ListKaryawan &L1, string idKaryawan) {
 
         P->next = nullptr;
         P->prev = nullptr;
-        delete P;
         cout << "Karyawan beserta seluruh relasinya berhasil dihapus.\n";
     }
 }
@@ -167,7 +166,6 @@ void deleteProyek(ListKaryawan &L1, ListProyek &L2, string idProyek) {
         }
 
         Q->next = nullptr;
-        delete Q;
         cout << "Proyek beserta seluruh penugasannya berhasil dihapus.\n";
     }
 }
@@ -243,7 +241,6 @@ bool deleteRelasiByProyek(ListRelasi &LR, string idProyek) {
             prec->next = R->next;
         }
         R->next = nullptr;
-        delete R;
         berhasil = true;
     }
     return berhasil;
@@ -265,7 +262,6 @@ void emptyListRelasi(ListRelasi &LR) {
         adrRelasi R = LR.first;
         LR.first = R->next;
         R->next = nullptr;
-        delete R;
     }
 }
 
