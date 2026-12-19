@@ -1,6 +1,6 @@
 # Employee and Company Project Assignment System
 
-Tugas Besar mata kuliah Struktur Data (BS1IF-49-REG04). Program konsol C++ untuk mengelola penugasan karyawan ke proyek perusahaan (studi kasus: *CILOX Corporation*).
+Program konsol C++ untuk mengelola penugasan karyawan ke proyek perusahaan (studi kasus: *CILOX Corporation*).
 
 ## Struktur Data
 
