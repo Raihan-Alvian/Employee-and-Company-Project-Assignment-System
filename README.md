@@ -53,17 +53,6 @@ Program sudah berisi data awal 4 karyawan dan 5 proyek beserta beberapa penugasa
 | `main.cpp` | Data awal dan menu utama |
 | `TubesSTD.cbp` | Project file Code::Blocks |
 
-## Cara Menjalankan
-
-**Code::Blocks:** buka `TubesSTD.cbp`, lalu *Build and Run* (F9).
-
-**Terminal (g++):**
-
-```bash
-g++ main.cpp MLL.cpp -o tubes
-./tubes
-```
-
 ## Catatan Input
 
 - Nama dan nama proyek **tidak boleh mengandung spasi**, gunakan `_` (contoh: `Asep_Tapioca`).
