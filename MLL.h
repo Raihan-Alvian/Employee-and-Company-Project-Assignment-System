@@ -50,6 +50,15 @@ struct ListKaryawan {
     adrKaryawan last;
 };
 
+// BST proyek berdasarkan deadline
+typedef struct nodeBST *adrBST;
+
+struct nodeBST {
+    adrProyek proyek;
+    adrBST left;
+    adrBST right;
+};
+
 void createListKaryawan(ListKaryawan &L1);
 void createListProyek(ListProyek &L2);
 adrKaryawan allocateKaryawan(Karyawan x);
@@ -75,7 +84,6 @@ void emptyListRelasi(ListRelasi &LR);
 void showAllData(ListKaryawan L1);
 void showProyekOfKaryawan(ListKaryawan L1, string idKaryawan);
 void showKaryawanOfProyek(ListKaryawan L1, ListProyek L2, string idProyek);
-int countProyekOfKaryawan(adrKaryawan P);
 
 void updateKaryawan(ListKaryawan &L1, string idKaryawan);
 void updateProyek(ListProyek &L2, string idProyek);
@@ -83,5 +91,13 @@ void updateProyek(ListProyek &L2, string idProyek);
 bool isEmptyKaryawan(ListKaryawan L1);
 bool isEmptyProyek(ListProyek L2);
 bool isEmptyRelasi(ListRelasi LR);
+int countProyekOfKaryawan(adrKaryawan P);
+void showStats(ListKaryawan L1, ListProyek L2);
+
+adrBST allocateBST(adrProyek Q);
+void insertBST(adrBST &root, adrBST N);
+adrBST bstDeadline(ListProyek L2);
+adrBST minBST(adrBST root);
+void deleteBST(adrBST &root);
 
 #endif // MLL_H_INCLUDED

@@ -9,7 +9,6 @@ int main() {
     createListProyek(L2);
     string idK, idP;
 
-
     Karyawan k1 = {"EMP01", "Asep_Tapioca", "CEO"};
     Karyawan k2 = {"EMP02", "Budi_Berbudi", "CFO"};
     Karyawan k3 = {"EMP03", "Rusdi_Racik", "CTO"};
@@ -24,7 +23,7 @@ int main() {
     Proyek p2 = {"PRJ02", "Riset_Aci_Anti_Alot", "2027-01-15"};
     Proyek p3 = {"PRJ03", "IPO_Bursa_CILOX-CORPORATION", "2027-02-10"};
     Proyek p4 = {"PRJ04", "KTT_Bumbu_Kacang_G20", "2027-03-01"};
-    Proyek p5 = {"PRJ05", "Sistem_Kasbon", "2027-04-05"};
+    Proyek p5 = {"PRJ05", "Database_Kasbon", "2027-04-05"};
 
     insertLastProyek(L2, allocateProyek(p1));
     insertLastProyek(L2, allocateProyek(p2));
@@ -59,6 +58,7 @@ int main() {
         cout << "11. Cari Karyawan dari 1 Proyek\n";
         cout << "12. Update Karyawan\n";
         cout << "13. Update Proyek\n";
+        cout << "14. Tampilkan Statistik\n";
         cout << " 0. Keluar\n";
         cout << "=========================================\n";
         cout << "Pilih menu: ";
@@ -134,7 +134,9 @@ int main() {
             cout << "ID Proyek : ";
             cin >> idP;
             updateProyek(L2, idP);
-        } else if (pilihan == 0) {
+        } else if (pilihan == 14) {
+            showStats(L1, L2);
+        }else if (pilihan == 0) {
             cout << "\nProgram selesai.\n   Terimakasih     :) \n";
         } else {
             cout << "Pilihan tidak valid.\n";
